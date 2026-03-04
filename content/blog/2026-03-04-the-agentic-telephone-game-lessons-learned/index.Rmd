@@ -185,7 +185,7 @@ effort_df %>%
     y = "Output Quality",
     color = NULL,
   ) +
-  theme_minimal(base_size = 14) +
+  theme_minimal() +
   theme(
     legend.position = "top",
     panel.grid.minor = element_blank(),
