@@ -4,7 +4,7 @@ author: Christopher Yee
 date: '2025-06-09'
 slug: from-mega-prompts-to-micro-agents
 categories:
-  - Agentic AI
+  - Agentic Intelligence
 ---
 
 A few months ago, I found myself trying to wrangle a large language model (LLM) into doing my bidding with what can only be described as a “mega-prompt.” If you’ve ever tried to fit an entire workflow, context, and all possible edge cases into a single AI prompt, you’ll know the feeling: somewhere between optimism and mild dread.
