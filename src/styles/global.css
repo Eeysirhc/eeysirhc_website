@@ -21,9 +21,9 @@
   --text: #1e2130;
   --text-muted: #6e7391;
   --border: #e3e5f0;
-  --accent: #6d5ef2;
-  --accent-2: #9b8cff;
-  --accent-soft: rgba(109, 94, 242, 0.1);
+  /* light-mode accent is dark mode's background — ink, not Discord purple */
+  --accent: #14161f;
+  --accent-soft: rgba(20, 22, 31, 0.07);
 
   --radius: 14px;
   --border-w: 1px;
@@ -41,7 +41,6 @@
   --text-muted: #969cc0;
   --border: #2a2e40;
   --accent: #8f83ff;
-  --accent-2: #b3a8ff;
   --accent-soft: rgba(143, 131, 255, 0.14);
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -242,21 +241,24 @@ blockquote {
 }
 
 /* ------------------------------ post cards ------------------------------ */
+/* Default + cols-3 are masonry (CSS columns): cards keep their natural
+   height and pack vertically, so variable-length blurbs create the staggered
+   rhythm. cols-4 (archive) is a uniform grid of compact cards. */
 
 .post-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.1rem;
+  columns: 2;
+  column-gap: 1.1rem;
 }
 
-.post-list.cols-3 { grid-template-columns: repeat(3, 1fr); }
-.post-list.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 0.9rem; }
+.post-list.cols-3 { columns: 3; }
 
 .post-list li {
   position: relative;
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius);
   background: var(--card-bg);
@@ -277,7 +279,7 @@ blockquote {
   margin-bottom: 0.35rem;
 }
 
-.post-list .title:hover { color: var(--accent); }
+.post-list .title:hover { color: var(--accent); text-decoration: underline; }
 
 /* whole card is clickable via the stretched title link; chips stay on top */
 .post-list .title::after { content: ""; position: absolute; inset: 0; }
@@ -290,9 +292,16 @@ blockquote {
   line-height: 1.6;
 }
 
-.post-list.cols-5 li { padding: 0.95rem 1.05rem; }
-.post-list.cols-5 .title { font-size: 0.92rem; font-weight: 600; }
-.post-list.cols-5 .meta { font-size: 0.7rem; }
+.post-list.cols-4 {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.post-list.cols-4 li { margin-bottom: 0; padding: 0.95rem 1.05rem; }
+.post-list.cols-4 .title { font-size: 0.92rem; font-weight: 600; }
+.post-list.cols-4 .meta { font-size: 0.7rem; }
 
 .year-heading {
   font-size: 1.25rem;
@@ -302,19 +311,20 @@ blockquote {
 }
 
 @media (max-width: 1000px) {
-  .post-list.cols-5 { grid-template-columns: repeat(3, 1fr); }
+  .post-list.cols-4 { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 900px) {
-  .post-list.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .post-list.cols-3 { columns: 2; }
 }
 
 @media (max-width: 700px) {
-  .post-list.cols-5 { grid-template-columns: repeat(2, 1fr); }
+  .post-list.cols-4 { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 640px) {
-  .post-list, .post-list.cols-3, .post-list.cols-5 { grid-template-columns: 1fr; }
+  .post-list, .post-list.cols-3 { columns: 1; }
+  .post-list.cols-4 { grid-template-columns: 1fr; }
 }
 
 /* ------------------------------ hero (home) ------------------------------ */
@@ -417,108 +427,52 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 }
 
 /* ===========================================================================
-   PAGE LAYOUTS — about / news / testimonials
+   PAGE LAYOUTS — about / news / testimonials (locked, Aug 2026)
+   All three share the split shell: sticky page title in a left rail.
+   news adds a timeline body; testimonials adds a name anchor rail.
    =========================================================================== */
 
-.page { margin: 2.5rem auto 0; max-width: var(--content-width); }
-.page-head h1 { font-size: 2.2rem; font-weight: 800; margin: 0 0 1.5rem; }
-.page-body br { display: none; }
-.year-item, .quote-item { margin: 0 0 2.5rem; }
-.quote-item h3, .year-item h2 { margin-top: 0; }
-
-/* --------------------------- 01 · minimal --------------------------- */
-
-html[data-pagestyle="01"] .page-body > p:first-of-type {
-  font-size: 1.25rem;
-  line-height: 1.6;
-}
-
-html[data-pagestyle="01"] .quote-item h3,
-html[data-pagestyle="01"] .year-item h2 {
-  border-bottom: 2px solid var(--accent-soft);
-  padding-bottom: 0.35rem;
-}
-
-/* ---------------------------- 02 · split ---------------------------- */
-
-html[data-pagestyle="02"] .page {
-  max-width: none;
+.page {
   display: grid;
   grid-template-columns: 14rem minmax(0, 1fr);
   gap: 1rem 4rem;
   align-items: start;
+  margin-top: 2.5rem;
 }
 
-html[data-pagestyle="02"] .page-head { position: sticky; top: 6rem; }
+.page-head { position: sticky; top: 5.5rem; }
 
-html[data-pagestyle="02"] .page-head h1 {
+.page-head h1 {
   font-size: 1.7rem;
+  font-weight: 800;
   border-left: 4px solid var(--accent);
   padding-left: 1rem;
+  margin: 0;
 }
 
-@media (max-width: 800px) {
-  html[data-pagestyle="02"] .page { display: block; }
-  html[data-pagestyle="02"] .page-head { position: static; }
+.page-body { max-width: 46rem; }
+.page-body br { display: none; }
+.year-item, .quote-item { margin: 0 0 2.5rem; scroll-margin-top: 6.5rem; }
+.quote-item h3, .year-item h2 { margin-top: 0; }
+
+/* testimonials: jump-to-name rail under the page title */
+.page-anchors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  padding-left: calc(1rem + 4px);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
-/* ---------------------------- 03 · cards ---------------------------- */
+.page-anchors a { color: var(--text-muted); text-decoration: none; }
+.page-anchors a:hover { color: var(--accent); text-decoration: underline; }
 
-html[data-pagestyle="03"] .page { max-width: 62rem; }
-html[data-pagestyle="03"] .page-head h1 { text-align: center; }
+/* news: timeline body */
+[data-page="news"] .page-body { position: relative; padding-left: 2.4rem; }
 
-html[data-pagestyle="03"] .year-item,
-html[data-pagestyle="03"] .quote-item {
-  background: var(--card-bg);
-  border: var(--border-w) solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.5rem 1.75rem;
-  margin: 0 0 1.25rem;
-}
-
-html[data-pagestyle="03"] .year-item h2 { color: var(--accent); font-size: 1.2rem; }
-
-html[data-pagestyle="03"] .quote-item blockquote {
-  border: none;
-  padding: 0;
-  margin: 0.75rem 0 0;
-}
-
-html[data-pagestyle="03"] .page[data-page="testimonials"] .page-body {
-  columns: 2;
-  column-gap: 1.25rem;
-}
-
-html[data-pagestyle="03"] .page[data-page="testimonials"] .quote-item {
-  break-inside: avoid;
-  display: block;
-}
-
-html[data-pagestyle="03"] .page[data-page="about"] .page-body > ul {
-  list-style: none;
-  padding: 0;
-}
-
-html[data-pagestyle="03"] .page[data-page="about"] .page-body > ul > li {
-  background: var(--card-bg);
-  border: var(--border-w) solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 0.7rem 1.1rem;
-  margin-bottom: 0.6rem;
-}
-
-@media (max-width: 800px) {
-  html[data-pagestyle="03"] .page[data-page="testimonials"] .page-body { columns: 1; }
-}
-
-/* --------------------------- 04 · timeline --------------------------- */
-
-html[data-pagestyle="04"] .page { max-width: 50rem; }
-html[data-pagestyle="04"] .page-body { position: relative; padding-left: 2.4rem; }
-
-html[data-pagestyle="04"] .page-body::before {
+[data-page="news"] .page-body::before {
   content: "";
   position: absolute;
   left: 0.4rem;
@@ -528,11 +482,9 @@ html[data-pagestyle="04"] .page-body::before {
   background: var(--border);
 }
 
-html[data-pagestyle="04"] .year-item,
-html[data-pagestyle="04"] .quote-item { position: relative; }
+[data-page="news"] .year-item { position: relative; }
 
-html[data-pagestyle="04"] .year-item::before,
-html[data-pagestyle="04"] .quote-item::before {
+[data-page="news"] .year-item::before {
   content: "";
   position: absolute;
   left: -2.31rem;
@@ -544,8 +496,7 @@ html[data-pagestyle="04"] .quote-item::before {
   box-shadow: 0 0 0 4px var(--bg);
 }
 
-html[data-pagestyle="04"] .year-item h2,
-html[data-pagestyle="04"] .quote-item h3 {
+[data-page="news"] .year-item h2 {
   display: inline-block;
   background: var(--accent-soft);
   color: var(--accent);
@@ -555,62 +506,8 @@ html[data-pagestyle="04"] .quote-item h3 {
   margin-bottom: 0.75rem;
 }
 
-html[data-pagestyle="04"] .quote-item h3 a { text-decoration: none; }
-
-html[data-pagestyle="04"] .quote-item blockquote {
-  border: none;
-  padding: 0;
-  margin: 0;
-}
-
-/* ---------------------------- 05 · poster ---------------------------- */
-
-html[data-pagestyle="05"] .page { max-width: 56rem; }
-
-html[data-pagestyle="05"] .page-head {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-radius: var(--radius);
-  padding: 3.5rem 3rem;
-  margin-bottom: 2.5rem;
-  box-shadow: var(--shadow-lift);
-}
-
-html[data-pagestyle="05"] .page-head h1 {
-  color: #fff;
-  font-size: 3rem;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-
-html[data-pagestyle="05"] .page-body > p:first-of-type { font-size: 1.3rem; line-height: 1.6; }
-
-html[data-pagestyle="05"] .year-item h2 {
-  font-size: 2.6rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  opacity: 0.22;
-  margin-bottom: 0.25rem;
-}
-
-html[data-pagestyle="05"] .quote-item { margin: 3rem 0; }
-html[data-pagestyle="05"] .quote-item h3 a { color: var(--accent); }
-
-html[data-pagestyle="05"] .quote-item blockquote {
-  border: none;
-  position: relative;
-  padding: 0 0 0 2.6rem;
-  margin: 0.5rem 0 0;
-  font-size: 1.12rem;
-}
-
-html[data-pagestyle="05"] .quote-item blockquote::before {
-  content: "\201C";
-  position: absolute;
-  left: 0;
-  top: -0.9rem;
-  font-family: Georgia, serif;
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--accent);
-  opacity: 0.4;
+@media (max-width: 800px) {
+  .page { display: block; }
+  .page-head { position: static; margin-bottom: 2rem; }
+  .page-anchors { flex-direction: row; flex-wrap: wrap; gap: 0.4rem 1rem; }
 }

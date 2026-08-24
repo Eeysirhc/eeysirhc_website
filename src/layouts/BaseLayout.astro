@@ -46,7 +46,6 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       // Site design is locked to 04 "studio" (Chris's pick, Aug 2026).
       root.dataset.design = '04';
-      root.dataset.pagestyle = localStorage.getItem('pagestyle') ?? '01';
     </script>
   </head>
   <body>

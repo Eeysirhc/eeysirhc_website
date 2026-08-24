@@ -1,14 +1,33 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import BaseLayout from './BaseLayout.astro';
-import PageDesignSwitcher from '../components/PageDesignSwitcher.astro';
+
 const { frontmatter } = Astro.props;
+const page = frontmatter.title;
+
+// Testimonials: build the left-rail anchor list from the page's own headings
+// ("### [Name](url), Title"), so it always stays in sync with the content.
+// Slug rule must match anchorId() in rehype-group-sections.mjs.
+let anchors: { name: string; id: string }[] = [];
+if (page === 'testimonials') {
+  const raw = readFileSync(join(process.cwd(), 'src/pages/testimonials.md'), 'utf8');
+  anchors = [...raw.matchAll(/^### \[([^\]]+)\]/gm)].map((m) => ({
+    name: m[1],
+    id: m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+  }));
+}
 ---
 
-<BaseLayout title={frontmatter.title} wide>
-  <PageDesignSwitcher slot="topbar" />
-  <article class="page prose" data-page={frontmatter.title}>
+<BaseLayout title={page} wide>
+  <article class="page prose" data-page={page}>
     <header class="page-head">
-      <h1>{frontmatter.title}</h1>
+      <h1>{page}</h1>
+      {anchors.length > 0 && (
+        <nav class="page-anchors" aria-label="Jump to testimonial">
+          {anchors.map((a) => <a href={`#${a.id}`}>{a.name}</a>)}
+        </nav>
+      )}
     </header>
     <div class="page-body">
       <slot />

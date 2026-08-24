@@ -6,6 +6,16 @@
  * Only applies to those two files; drops the manual <br> spacers inside groups
  * (spacing is the layout's job now).
  */
+/** Anchor id from a heading's link text (e.g. "Jackie Chu" -> "jackie-chu").
+ *  Must stay in sync with the anchor-rail slugs in MarkdownPageLayout.astro. */
+function anchorId(heading) {
+  const link = heading.children.find((c) => c.type === 'element' && c.tagName === 'a');
+  const textOf = (n) =>
+    n.type === 'text' ? n.value : (n.children ?? []).map(textOf).join('');
+  const name = textOf(link ?? heading).trim();
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
 export default function rehypeGroupSections() {
   return (tree, file) => {
     const path = file.path ?? file.history?.[0] ?? '';
@@ -23,7 +33,7 @@ export default function rehypeGroupSections() {
         current = {
           type: 'element',
           tagName: 'section',
-          properties: { className: [className] },
+          properties: { className: [className], id: anchorId(node) },
           children: [node],
         };
         out.push(current);

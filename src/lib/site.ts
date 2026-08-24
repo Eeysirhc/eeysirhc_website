@@ -39,8 +39,12 @@ export function slugifyCategory(name: string): string {
   return name.toLowerCase().trim().replace(/\s+/g, '-');
 }
 
-/** Plain-text excerpt from a rendered-HTML or markdown body. */
-export function excerpt(body: string | undefined, length = 180): string {
+/**
+ * Sentence-based excerpt from a rendered-HTML or markdown body: 2–4 whole
+ * sentences (stop early once ~160 chars are reached), so card blurbs vary
+ * naturally in length instead of cutting mid-thought at a fixed width.
+ */
+export function excerpt(body: string | undefined): string {
   if (!body) return '';
   const text = body
     .replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -54,8 +58,19 @@ export function excerpt(body: string | undefined, length = 180): string {
     .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
     .replace(/\s+/g, ' ')
     .trim();
-  if (text.length <= length) return text;
-  return text.slice(0, text.lastIndexOf(' ', length)) + '…';
+
+  const sentences = text.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) ?? [text];
+  let out = '';
+  let count = 0;
+  for (const s of sentences) {
+    const sentence = s.trim();
+    if (!sentence) continue;
+    if (count >= 2 && (out.length >= 160 || count >= 4)) break;
+    out += (out ? ' ' : '') + sentence;
+    count++;
+  }
+  if (out.length > 420) out = out.slice(0, out.lastIndexOf(' ', 420)) + '…';
+  return out;
 }
 
 export function formatDate(date: Date): string {

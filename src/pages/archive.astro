@@ -19,7 +19,7 @@ for (const post of posts) {
   {[...byYear.entries()].map(([year, yearPosts]) => (
     <section>
       <h2 class="year-heading">{year}</h2>
-      <PostList posts={yearPosts} showExcerpts={false} grid={5} />
+      <PostList posts={yearPosts} showExcerpts={false} grid={4} />
     </section>
   ))}
 </BaseLayout>
