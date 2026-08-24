@@ -6,12 +6,13 @@ interface Props {
   showCategories?: boolean;
   showExcerpts?: boolean;
   grid?: number;
+  compact?: boolean;
 }
 
-const { posts, showCategories = true, showExcerpts = true, grid } = Astro.props;
+const { posts, showCategories = true, showExcerpts = true, grid, compact = false } = Astro.props;
 ---
 
-<ul class:list={['post-list', grid && `cols-${grid}`]}>
+<ul class:list={['post-list', grid && `cols-${grid}`, { compact }]}>
   {posts.map((post) => (
     <li>
       <article>

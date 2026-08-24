@@ -6,16 +6,16 @@ import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
 const page = frontmatter.title;
 
-// Testimonials: build the left-rail anchor list from the page's own headings
-// ("### [Name](url), Title"), so it always stays in sync with the content.
-// Slug rule must match anchorId() in rehype-group-sections.mjs.
+// Left-rail anchor lists, parsed from the page's own headings so they always
+// stay in sync with the content. Slug rule must match anchorId() in
+// rehype-group-sections.mjs (which puts the ids on the grouped sections).
+// testimonials: "### [Name](url), Title" -> names; news: "## YYYY" -> years.
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 let anchors: { name: string; id: string }[] = [];
-if (page === 'testimonials') {
-  const raw = readFileSync(join(process.cwd(), 'src/pages/testimonials.md'), 'utf8');
-  anchors = [...raw.matchAll(/^### \[([^\]]+)\]/gm)].map((m) => ({
-    name: m[1],
-    id: m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-  }));
+if (page === 'testimonials' || page === 'news') {
+  const raw = readFileSync(join(process.cwd(), `src/pages/${page}.md`), 'utf8');
+  const pattern = page === 'testimonials' ? /^### \[([^\]]+)\]/gm : /^## (.+)$/gm;
+  anchors = [...raw.matchAll(pattern)].map((m) => ({ name: m[1].trim(), id: slug(m[1]) }));
 }
 ---
 
