@@ -24,10 +24,6 @@ I am always open to hearing about new opportunities so please get in touch, I wo
 * __uTRAQ:__ launched a custom web intelligence platform which centralizes data, emphasizes insight speed, maintains a bias for action, and places a premium on UX functionality (2021)
 * Began new adventure at Uber in the SEO Intelligence division - focused on internal product development with the help of software engineering, data science, and adtech (2020)
 
-## Delphi
-
-* __[Delphi](https://github.com/thedelphiproject):__ blockchain analytics community developer where we make oracle pools easier to discover, observe, and interact with on the Ergo network (2022)
-
 ## FT Optimize
 
 *Director of Optimization*
