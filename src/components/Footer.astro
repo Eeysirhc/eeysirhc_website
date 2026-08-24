@@ -1,5 +1,4 @@
 ---
-import { SOCIALS } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 
@@ -7,9 +6,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <span>© {year} christopher yee</span>
     <span class="links">
-      {SOCIALS.map((s) => (
-        <a href={s.url}>{s.name}</a>
-      ))}
+      <a href="/index.xml">rss</a>
     </span>
   </div>
 </footer>

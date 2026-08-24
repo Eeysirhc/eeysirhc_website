@@ -55,5 +55,18 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
       <slot />
     </main>
     <Footer />
+    <script>
+      // Jump links: scroll explicitly on every click so repeat clicks on the
+      // same anchor (URL hash unchanged) still navigate to the section.
+      document.querySelectorAll<HTMLAnchorElement>('.page-anchors a[href^="#"]').forEach((a) =>
+        a.addEventListener('click', (e) => {
+          const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          history.pushState(null, '', a.hash);
+        })
+      );
+    </script>
   </body>
 </html>

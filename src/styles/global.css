@@ -21,9 +21,9 @@
   --text: #1e2130;
   --text-muted: #6e7391;
   --border: #e3e5f0;
-  /* light-mode accent: navy (not purple, not black) */
-  --accent: #1e3a6e;
-  --accent-soft: rgba(30, 58, 110, 0.08);
+  /* light-mode accent: bright blue — links must pop from body text */
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.09);
 
   --radius: 14px;
   --border-w: 1px;
@@ -398,8 +398,12 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 
 .page-body { max-width: 46rem; }
 .page-body br { display: none; }
-.year-item, .quote-item { margin: 0 0 2.5rem; scroll-margin-top: 6.5rem; }
-.quote-item h3, .year-item h2 { margin-top: 0; }
+.year-item, .quote-item, .company-item { margin: 0 0 2.5rem; scroll-margin-top: 6.5rem; }
+.quote-item h3, .year-item h2, .company-item h2 { margin-top: 0; }
+
+/* about_v2: company sections */
+.company-item h2 { margin-bottom: 0.2rem; }
+.company-item h2 + p { margin-top: 0; color: var(--text-muted); }
 
 /* jump-to-section rail under the page title (testimonial names, years) */
 .page-anchors {

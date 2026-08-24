@@ -1,13 +1,19 @@
 /**
  * Groups flat markdown output into semantic sections so page layouts can style
- * them as cards/timeline items, without touching the source content:
- *   news.md:         each  h2 + following content  ->  <section class="year-item">
- *   testimonials.md: each  h3 + following content  ->  <section class="quote-item">
- * Only applies to those two files; drops the manual <br> spacers inside groups
- * (spacing is the layout's job now).
+ * them (timeline items, anchored sections), without touching source content:
+ *   news.md:         h2 (year)    -> <section class="year-item" id="...">
+ *   testimonials.md: h3 (person)  -> <section class="quote-item" id="...">
+ *   about_v2.md:     h2 (company) -> <section class="company-item" id="...">
+ * Section ids come from the heading's link text (or full text); the slug rule
+ * must stay in sync with the anchor rail in MarkdownPageLayout.astro.
+ * Manual <br> spacers inside groups are dropped (spacing is the layout's job).
  */
-/** Anchor id from a heading's link text (e.g. "Jackie Chu" -> "jackie-chu").
- *  Must stay in sync with the anchor-rail slugs in MarkdownPageLayout.astro. */
+const CONFIG = {
+  news: { tag: 'h2', className: 'year-item' },
+  testimonials: { tag: 'h3', className: 'quote-item' },
+  about_v2: { tag: 'h2', className: 'company-item' },
+};
+
 function anchorId(heading) {
   const link = heading.children.find((c) => c.type === 'element' && c.tagName === 'a');
   const textOf = (n) =>
@@ -18,22 +24,20 @@ function anchorId(heading) {
 
 export default function rehypeGroupSections() {
   return (tree, file) => {
-    const path = file.path ?? file.history?.[0] ?? '';
-    const match = /src\/pages\/(news|testimonials)\.md$/.exec(path.replace(/\\/g, '/'));
-    if (!match) return;
-
-    const startTag = match[1] === 'news' ? 'h2' : 'h3';
-    const className = match[1] === 'news' ? 'year-item' : 'quote-item';
+    const path = (file.path ?? file.history?.[0] ?? '').replace(/\\/g, '/');
+    const match = /src\/pages\/([a-z0-9_]+)\.md$/.exec(path);
+    const config = match && CONFIG[match[1]];
+    if (!config) return;
 
     const out = [];
     let current = null;
     for (const node of tree.children) {
       const isBr = node.type === 'element' && node.tagName === 'br';
-      if (node.type === 'element' && node.tagName === startTag) {
+      if (node.type === 'element' && node.tagName === config.tag) {
         current = {
           type: 'element',
           tagName: 'section',
-          properties: { className: [className], id: anchorId(node) },
+          properties: { className: [config.className], id: anchorId(node) },
           children: [node],
         };
         out.push(current);

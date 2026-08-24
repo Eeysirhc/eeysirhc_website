@@ -15,14 +15,6 @@ export const NAV = [
   { name: 'archive', url: '/archive/' },
 ];
 
-// Same three profiles, same order, as the old PaperMod socialIcons config.
-export const SOCIALS = [
-  { name: 'github', url: 'https://github.com/Eeysirhc' },
-  { name: 'bitcoin', url: 'https://mempool.space/address/bc1q06l0m9lm34677n7agu5xn336kegrvana0w6fys' },
-  { name: 'x', url: 'https://x.com/eeysirhc' },
-  { name: 'rss', url: '/index.xml' },
-];
-
 export type Post = CollectionEntry<'blog'>;
 
 export async function sortedPosts(): Promise<Post[]> {

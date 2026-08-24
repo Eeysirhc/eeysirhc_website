@@ -1,30 +1,38 @@
 ---
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, basename } from 'node:path';
 import BaseLayout from './BaseLayout.astro';
 
-const { frontmatter } = Astro.props;
-const page = frontmatter.title;
+const { frontmatter, file } = Astro.props;
+const pageKey = basename(file, '.md');
 
 // Left-rail anchor lists, parsed from the page's own headings so they always
 // stay in sync with the content. Slug rule must match anchorId() in
 // rehype-group-sections.mjs (which puts the ids on the grouped sections).
-// testimonials: "### [Name](url), Title" -> names; news: "## YYYY" -> years.
+//   testimonials: "### [Name](url), Title" -> person names
+//   news:         "## YYYY"                -> years
+//   about_v2:     "## Company"             -> companies
+const ANCHOR_PATTERNS: Record<string, RegExp> = {
+  testimonials: /^### \[([^\]]+)\]/gm,
+  news: /^## (.+)$/gm,
+  about_v2: /^## (.+)$/gm,
+};
+
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 let anchors: { name: string; id: string }[] = [];
-if (page === 'testimonials' || page === 'news') {
-  const raw = readFileSync(join(process.cwd(), `src/pages/${page}.md`), 'utf8');
-  const pattern = page === 'testimonials' ? /^### \[([^\]]+)\]/gm : /^## (.+)$/gm;
+const pattern = ANCHOR_PATTERNS[pageKey];
+if (pattern) {
+  const raw = readFileSync(join(process.cwd(), `src/pages/${pageKey}.md`), 'utf8');
   anchors = [...raw.matchAll(pattern)].map((m) => ({ name: m[1].trim(), id: slug(m[1]) }));
 }
 ---
 
-<BaseLayout title={page} wide>
-  <article class="page prose" data-page={page}>
+<BaseLayout title={frontmatter.title} wide>
+  <article class="page prose" data-page={pageKey}>
     <header class="page-head">
-      <h1>{page}</h1>
+      <h1>{frontmatter.title}</h1>
       {anchors.length > 0 && (
-        <nav class="page-anchors" aria-label="Jump to testimonial">
+        <nav class="page-anchors" aria-label="Jump to section">
           {anchors.map((a) => <a href={`#${a.id}`}>{a.name}</a>)}
         </nav>
       )}
