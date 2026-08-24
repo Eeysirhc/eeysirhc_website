@@ -1,28 +1,24 @@
 ---
-import { readFileSync } from 'node:fs';
-import { join, basename } from 'node:path';
+import { basename } from 'node:path';
 import BaseLayout from './BaseLayout.astro';
 
-const { frontmatter, file } = Astro.props;
+const { frontmatter, file, headings } = Astro.props;
 const pageKey = basename(file, '.md');
 
-// Left-rail anchor lists, parsed from the page's own headings so they always
-// stay in sync with the content. Slug rule must match anchorId() in
-// rehype-group-sections.mjs (which puts the ids on the grouped sections).
-//   testimonials: "### [Name](url), Title" -> person names
-//   about:        "## Company"             -> companies
-const ANCHOR_PATTERNS: Record<string, RegExp> = {
-  testimonials: /^### \[([^\]]+)\]/gm,
-  about: /^## (.+)$/gm,
-};
-
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-let anchors: { name: string; id: string }[] = [];
-const pattern = ANCHOR_PATTERNS[pageKey];
-if (pattern) {
-  const raw = readFileSync(join(process.cwd(), `src/pages/${pageKey}.md`), 'utf8');
-  anchors = [...raw.matchAll(pattern)].map((m) => ({ name: m[1].trim(), id: slug(m[1]) }));
-}
+// Left-rail anchor lists come from Astro's own rendered heading ids — the
+// single source of truth — so rail links can never drift out of sync with
+// the page. testimonials anchors on people (h3), about on companies (h2);
+// testimonial rail labels drop the ", Title at Company" tail.
+const ANCHOR_DEPTH: Record<string, number> = { about: 2, testimonials: 3 };
+const depth = ANCHOR_DEPTH[pageKey];
+const anchors = depth
+  ? headings
+      .filter((h: { depth: number }) => h.depth === depth)
+      .map((h: { slug: string; text: string }) => ({
+        id: h.slug,
+        name: h.text.split(',')[0].trim(),
+      }))
+  : [];
 ---
 
 <BaseLayout title={frontmatter.title} wide>

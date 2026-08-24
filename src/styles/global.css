@@ -399,6 +399,7 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 .page-body { max-width: 46rem; }
 .page-body br { display: none; }
 .year-item, .quote-item, .company-item { margin: 0 0 2.5rem; scroll-margin-top: 6.5rem; }
+.page-body h2[id], .page-body h3[id] { scroll-margin-top: 6.5rem; }
 .quote-item h3, .year-item h2, .company-item h2 { margin-top: 0; }
 
 /* about_v2: role subtitle under each company heading */

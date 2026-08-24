@@ -63,18 +63,32 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
         .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
         .filter((t): t is { a: HTMLAnchorElement; el: HTMLElement } => t.el !== null);
 
+      // Scrollspy: highlight the rail link for the section currently in view.
+      // A rail click pins its own link (the smooth scroll it triggers would
+      // otherwise let the bottom-of-page rule steal the highlight); the pin
+      // releases on the next user-initiated scroll.
+      let activeLink: HTMLAnchorElement | null = null;
+      let pinned = false;
+      const setActive = (a: HTMLAnchorElement) => {
+        if (a === activeLink) return;
+        activeLink?.classList.remove('active');
+        activeLink = a;
+        activeLink.classList.add('active');
+      };
+
       targets.forEach(({ a, el }) =>
         a.addEventListener('click', (e) => {
           e.preventDefault();
+          pinned = true;
+          setActive(a);
           el.scrollIntoView({ behavior: 'smooth' });
           history.pushState(null, '', a.hash);
         })
       );
 
-      // Scrollspy: highlight the rail link for the section currently in view.
       if (targets.length) {
-        let activeLink: HTMLAnchorElement | null = null;
         const spy = () => {
+          if (pinned) return;
           let current = targets[0];
           for (const t of targets) {
             if (t.el.getBoundingClientRect().top <= 140) current = t;
@@ -85,12 +99,11 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
           if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
             current = targets[targets.length - 1];
           }
-          if (current.a !== activeLink) {
-            activeLink?.classList.remove('active');
-            activeLink = current.a;
-            activeLink.classList.add('active');
-          }
+          setActive(current.a);
         };
+        for (const ev of ['wheel', 'touchstart', 'keydown']) {
+          addEventListener(ev, () => { pinned = false; }, { passive: true });
+        }
         addEventListener('scroll', spy, { passive: true });
         addEventListener('resize', spy, { passive: true });
         spy();
