@@ -1,6 +1,7 @@
 # Redirects file (carried over from Hugo site, plus Astro-specific rules)
 
 /sitemap.xml  /sitemap-index.xml    301
+/news/        /about/               301
 /blog/        /archive/             301
 /contact      /about/               301
 /category/*   /categories/:splat    301

@@ -1,17 +1,15 @@
 /**
  * Groups flat markdown output into semantic sections so page layouts can style
  * them (timeline items, anchored sections), without touching source content:
- *   news.md:         h2 (year)    -> <section class="year-item" id="...">
  *   testimonials.md: h3 (person)  -> <section class="quote-item" id="...">
- *   about_v2.md:     h2 (company) -> <section class="company-item" id="...">
+ *   about.md:        h2 (company) -> <section class="company-item" id="...">
  * Section ids come from the heading's link text (or full text); the slug rule
  * must stay in sync with the anchor rail in MarkdownPageLayout.astro.
  * Manual <br> spacers inside groups are dropped (spacing is the layout's job).
  */
 const CONFIG = {
-  news: { tag: 'h2', className: 'year-item' },
   testimonials: { tag: 'h3', className: 'quote-item' },
-  about_v2: { tag: 'h2', className: 'company-item' },
+  about: { tag: 'h2', className: 'company-item' },
 };
 
 function anchorId(heading) {

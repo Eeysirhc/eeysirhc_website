@@ -418,22 +418,31 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
   font-weight: 600;
 }
 
-.page-anchors a { color: var(--text-muted); text-decoration: none; }
+.page-anchors a {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  margin-left: -0.85rem;
+  padding-left: calc(0.85rem - 2px);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
 .page-anchors a:hover { color: var(--accent); text-decoration: underline; }
 
-/* shared timeline body — news, archive, testimonials, about_v2 all use the
-   same thin grey line with accent dots per section */
-[data-page="news"] .page-body,
+/* scrollspy: current section highlighted so readers always know where they are */
+.page-anchors a.active { color: var(--accent); border-left-color: var(--accent); }
+
+/* shared timeline body — archive, testimonials, about all use the same
+   thin grey line with accent dots per section */
 [data-page="archive"] .page-body,
 [data-page="testimonials"] .page-body,
-[data-page="about_v2"] .page-body { position: relative; padding-left: 2.4rem; }
+[data-page="about"] .page-body { position: relative; padding-left: 2.4rem; }
 
 [data-page="archive"] .page-body { max-width: none; }
 
-[data-page="news"] .page-body::before,
 [data-page="archive"] .page-body::before,
 [data-page="testimonials"] .page-body::before,
-[data-page="about_v2"] .page-body::before {
+[data-page="about"] .page-body::before {
   content: "";
   position: absolute;
   left: 0.4rem;

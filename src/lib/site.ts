@@ -9,7 +9,6 @@ export const SITE = {
 };
 
 export const NAV = [
-  { name: 'news', url: '/news/' },
   { name: 'about', url: '/about/' },
   { name: 'testimonials', url: '/testimonials/' },
   { name: 'archive', url: '/archive/' },

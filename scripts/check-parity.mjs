@@ -10,7 +10,8 @@ const OLD_SITEMAP = join(import.meta.dirname, '../../eeysirhc_website/public/sit
 const DIST = join(import.meta.dirname, '../dist');
 // /tags/ and /blog/ 301 to /archive/ via public/_redirects (as the old
 // redirects file always specified — Hugo just shadowed those rules).
-const INTENTIONALLY_REDIRECTED = new Set(['/tags/', '/blog/']);
+// /news/ 301s to /about/ (merged into the company-anchored about page).
+const INTENTIONALLY_REDIRECTED = new Set(['/tags/', '/blog/', '/news/']);
 
 const xml = readFileSync(OLD_SITEMAP, 'utf8');
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>

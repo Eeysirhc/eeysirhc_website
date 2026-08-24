@@ -10,12 +10,10 @@ const pageKey = basename(file, '.md');
 // stay in sync with the content. Slug rule must match anchorId() in
 // rehype-group-sections.mjs (which puts the ids on the grouped sections).
 //   testimonials: "### [Name](url), Title" -> person names
-//   news:         "## YYYY"                -> years
-//   about_v2:     "## Company"             -> companies
+//   about:        "## Company"             -> companies
 const ANCHOR_PATTERNS: Record<string, RegExp> = {
   testimonials: /^### \[([^\]]+)\]/gm,
-  news: /^## (.+)$/gm,
-  about_v2: /^## (.+)$/gm,
+  about: /^## (.+)$/gm,
 };
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

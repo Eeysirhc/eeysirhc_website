@@ -58,15 +58,43 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
     <script>
       // Jump links: scroll explicitly on every click so repeat clicks on the
       // same anchor (URL hash unchanged) still navigate to the section.
-      document.querySelectorAll<HTMLAnchorElement>('.page-anchors a[href^="#"]').forEach((a) =>
+      const railLinks = [...document.querySelectorAll<HTMLAnchorElement>('.page-anchors a[href^="#"]')];
+      const targets = railLinks
+        .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+        .filter((t): t is { a: HTMLAnchorElement; el: HTMLElement } => t.el !== null);
+
+      targets.forEach(({ a, el }) =>
         a.addEventListener('click', (e) => {
-          const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
-          if (!target) return;
           e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
+          el.scrollIntoView({ behavior: 'smooth' });
           history.pushState(null, '', a.hash);
         })
       );
+
+      // Scrollspy: highlight the rail link for the section currently in view.
+      if (targets.length) {
+        let activeLink: HTMLAnchorElement | null = null;
+        const spy = () => {
+          let current = targets[0];
+          for (const t of targets) {
+            if (t.el.getBoundingClientRect().top <= 140) current = t;
+            else break;
+          }
+          // at the very bottom, highlight the last section — short final
+          // sections can never reach the top of the viewport otherwise
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = targets[targets.length - 1];
+          }
+          if (current.a !== activeLink) {
+            activeLink?.classList.remove('active');
+            activeLink = current.a;
+            activeLink.classList.add('active');
+          }
+        };
+        addEventListener('scroll', spy, { passive: true });
+        addEventListener('resize', spy, { passive: true });
+        spy();
+      }
     </script>
   </body>
 </html>
