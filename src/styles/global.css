@@ -31,6 +31,12 @@
   --shadow-lift: 0 8px 22px rgba(30, 33, 48, 0.12);
   --content-width: 46rem;
   --wide-width: 74rem;
+
+  /* code blocks: terminal-dark in both themes so code reads unmistakably
+     as code (opposite contrast on the light page, elevated in dark) */
+  --code-bg: #171b26;
+  --code-text: #e4e8f4;
+  --code-border: transparent;
 }
 
 :root[data-theme="dark"] {
@@ -44,6 +50,8 @@
   --accent-soft: rgba(143, 131, 255, 0.14);
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --code-bg: #0d1017;
+  --code-border: var(--border);
 }
 
 * { box-sizing: border-box; }
@@ -383,8 +391,9 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 }
 
 pre {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
   border-radius: 10px;
   padding: 1rem 1.25rem;
   overflow-x: auto;
@@ -394,9 +403,11 @@ pre {
 
 pre code { background: none; border: none; padding: 0; font-size: inherit; }
 
-.astro-code { background: var(--bg-subtle) !important; }
-:root[data-theme="dark"] .astro-code,
-:root[data-theme="dark"] .astro-code span {
+/* shiki (future MDX posts): always use its dark-theme colors to match the
+   terminal-dark blocks in both site themes */
+.astro-code { background: var(--code-bg) !important; }
+.astro-code,
+.astro-code span {
   color: var(--shiki-dark) !important;
   background-color: transparent !important;
 }
