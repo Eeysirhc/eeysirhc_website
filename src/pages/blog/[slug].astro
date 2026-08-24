@@ -58,7 +58,7 @@ const hasToc = toc.length >= 2;
   <div class:list={['post-shell', { 'has-toc': hasToc }]}>
     {hasToc && (
       <aside class="post-toc">
-        <p class="toc-label">{post.data.title}</p>
+        <h1 class="toc-label">{post.data.title}</h1>
         <nav class="page-anchors" aria-label="Jump to section">
           {toc.map((h) => <a href={`#${h.id}`}>{h.text}</a>)}
         </nav>
@@ -66,7 +66,7 @@ const hasToc = toc.length >= 2;
     )}
     <article class="prose">
       <header class="post-header">
-        <h1>{post.data.title}</h1>
+        {!hasToc && <h1>{post.data.title}</h1>}
         <div class="meta">
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           {post.data.categories.map((c) => (
