@@ -11,22 +11,70 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const description = post.data.description ?? excerpt(post.body);
 
-// Legacy blogdown posts are pre-rendered HTML and must be injected verbatim;
-// re-rendering them through the markdown pipeline can corrupt code blocks.
-const Content = post.data.legacyHtml ? null : (await render(post)).Content;
+// Blogdown/pandoc wraps sections as <div id="slug" class="section levelN"><hN>…
+// — ids live on the div, so the contents rail extracts from that structure.
+function extractLegacyHeadings(html: string) {
+  const out: { id: string; depth: number; text: string }[] = [];
+  const re = /<div id="([^"]+)" class="section level([23])"[^>]*>\s*<h\2[^>]*>([\s\S]*?)<\/h\2>/g;
+  for (const m of html.matchAll(re)) {
+    out.push({
+      id: m[1],
+      depth: Number(m[2]),
+      text: m[3]
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&#39;|&rsquo;/g, "'")
+        .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    });
+  }
+  return out;
+}
+
+// Legacy blogdown posts are pre-rendered HTML injected verbatim (re-rendering
+// them through the markdown pipeline can corrupt code blocks); new MDX posts
+// render normally and provide headings natively.
+let Content = null;
+let headings: { id: string; depth: number; text: string }[] = [];
+if (post.data.legacyHtml) {
+  headings = extractLegacyHeadings(post.body ?? '');
+} else {
+  const rendered = await render(post);
+  Content = rendered.Content;
+  headings = rendered.headings
+    .filter((h) => h.depth === 2 || h.depth === 3)
+    .map((h) => ({ id: h.slug, depth: h.depth, text: h.text }));
+}
+
+// Flat rail from the post's top-most heading level; only worth showing when
+// there are at least two sections to jump between.
+const minDepth = headings.length ? Math.min(...headings.map((h) => h.depth)) : 0;
+const toc = headings.filter((h) => h.depth === minDepth);
+const hasToc = toc.length >= 2;
 ---
 
-<BaseLayout title={post.data.title} description={description} ogType="article">
-  <article class="prose">
-    <header class="post-header">
-      <h1>{post.data.title}</h1>
-      <div class="meta">
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        {post.data.categories.map((c) => (
-          <a class="chip" href={`/categories/${slugifyCategory(c)}/`}>{c}</a>
-        ))}
-      </div>
-    </header>
-    {post.data.legacyHtml ? <Fragment set:html={post.body} /> : Content && <Content />}
-  </article>
+<BaseLayout title={post.data.title} description={description} ogType="article" wide={hasToc}>
+  <div class:list={['post-shell', { 'has-toc': hasToc }]}>
+    {hasToc && (
+      <aside class="post-toc">
+        <p class="toc-label">contents</p>
+        <nav class="page-anchors" aria-label="Jump to section">
+          {toc.map((h) => <a href={`#${h.id}`}>{h.text}</a>)}
+        </nav>
+      </aside>
+    )}
+    <article class="prose">
+      <header class="post-header">
+        <h1>{post.data.title}</h1>
+        <div class="meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          {post.data.categories.map((c) => (
+            <a class="chip" href={`/categories/${slugifyCategory(c)}/`}>{c}</a>
+          ))}
+        </div>
+      </header>
+      {post.data.legacyHtml ? <Fragment set:html={post.body} /> : Content && <Content />}
+    </article>
+  </div>
 </BaseLayout>

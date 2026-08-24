@@ -329,6 +329,35 @@ blockquote {
 .post-header { margin: 3rem 0 2.5rem; }
 .post-header h1 { margin-bottom: 0.75rem; }
 
+/* posts with a contents rail: same split shell + rail design as the pages,
+   but NO timeline line/dots — the post itself reads as a normal article */
+.post-shell.has-toc {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 1rem 4rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.post-shell.has-toc .post-header { margin-top: 0; }
+.post-shell.has-toc .prose { max-width: 46rem; }
+.post-toc { position: sticky; top: 5.5rem; }
+
+.toc-label {
+  font-weight: 800;
+  font-size: 1.05rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+  margin: 0;
+}
+
+.prose [id] { scroll-margin-top: 6.5rem; }
+
+@media (max-width: 800px) {
+  .post-shell.has-toc { display: block; }
+  .post-toc { position: static; margin: 2rem 0; }
+}
+
 .prose img, .prose video, .prose iframe { max-width: 100%; height: auto; border-radius: 8px; }
 .prose figure { margin: 2rem 0; }
 
