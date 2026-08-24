@@ -1,0 +1,17 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageDesignSwitcher from '../components/PageDesignSwitcher.astro';
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title} wide>
+  <PageDesignSwitcher slot="topbar" />
+  <article class="page prose" data-page={frontmatter.title}>
+    <header class="page-head">
+      <h1>{frontmatter.title}</h1>
+    </header>
+    <div class="page-body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

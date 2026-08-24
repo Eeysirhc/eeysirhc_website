@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { sortedPosts } from '../lib/site';
+
+const posts = (await sortedPosts()).slice(0, 9);
+---
+
+<BaseLayout wide>
+  <section class="hero">
+    <h1 class="sr-only">Christopher Yee</h1>
+    <img
+      class="avatar"
+      src="/images/cyee-logo-edit.png"
+      alt="Christopher Yee"
+      width="150"
+      height="150"
+    />
+    <p class="tagline">SEO Skunkworks @ Uber</p>
+    <p class="placeholder-note">[ placeholder — add your bio or a quick blurb here ]</p>
+    <SocialIcons />
+  </section>
+
+  <PostList posts={posts} grid={3} />
+  <p><a class="section-link" href="/archive/">full archive →</a></p>
+</BaseLayout>

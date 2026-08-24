@@ -1,0 +1,30 @@
+---
+import { postUrl, formatDate, slugifyCategory, excerpt, type Post } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+  showCategories?: boolean;
+  showExcerpts?: boolean;
+  grid?: number;
+}
+
+const { posts, showCategories = true, showExcerpts = true, grid } = Astro.props;
+---
+
+<ul class:list={['post-list', grid && `cols-${grid}`]}>
+  {posts.map((post) => (
+    <li>
+      <article>
+        <a class="title" href={postUrl(post)}>{post.data.title}</a>
+        <div class="meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          {showCategories &&
+            post.data.categories.map((c) => (
+              <a class="chip" href={`/categories/${slugifyCategory(c)}/`}>{c}</a>
+            ))}
+        </div>
+        {showExcerpts && <p class="excerpt">{excerpt(post.body, 220)}</p>}
+      </article>
+    </li>
+  ))}
+</ul>

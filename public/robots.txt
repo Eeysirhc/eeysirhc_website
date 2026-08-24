@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://www.christopheryee.org/sitemap-index.xml

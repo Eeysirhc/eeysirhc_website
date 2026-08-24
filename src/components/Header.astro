@@ -1,0 +1,26 @@
+---
+import { NAV } from '../lib/site';
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="masthead">christopher yee</a>
+    <nav class="site-nav">
+      {NAV.map((item) => (
+        <a href={item.url} aria-current={path === item.url ? 'page' : undefined}>
+          {item.name}
+        </a>
+      ))}
+      <button class="theme-toggle" aria-label="Toggle theme">☼/☾</button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>

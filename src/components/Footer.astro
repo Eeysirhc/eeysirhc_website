@@ -1,0 +1,15 @@
+---
+import { SOCIALS } from '../lib/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© {year} christopher yee</span>
+    <span class="links">
+      {SOCIALS.map((s) => (
+        <a href={s.url}>{s.name}</a>
+      ))}
+    </span>
+  </div>
+</footer>

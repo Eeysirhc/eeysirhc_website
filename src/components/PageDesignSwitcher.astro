@@ -1,0 +1,34 @@
+---
+// Review-only chrome for the about/news/testimonials page layouts.
+// Remove along with its CSS block before production cutover.
+const STYLES = [
+  { id: '01', name: 'minimal' },
+  { id: '02', name: 'split' },
+  { id: '03', name: 'cards' },
+  { id: '04', name: 'timeline' },
+  { id: '05', name: 'poster' },
+];
+---
+
+<div class="design-switcher" role="toolbar" aria-label="Page layout preview switcher">
+  <span class="ds-label">page layout preview</span>
+  {STYLES.map((s) => (
+    <button type="button" data-pagestyle={s.id}>{s.id} {s.name}</button>
+  ))}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pagestyle]');
+  const sync = () => {
+    const current = document.documentElement.dataset.pagestyle;
+    buttons.forEach((b) => b.classList.toggle('active', b.dataset.pagestyle === current));
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      document.documentElement.dataset.pagestyle = b.dataset.pagestyle;
+      localStorage.setItem('pagestyle', b.dataset.pagestyle!);
+      sync();
+    })
+  );
+  sync();
+</script>

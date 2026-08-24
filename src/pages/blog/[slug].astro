@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sortedPosts, excerpt, formatDate, slugifyCategory } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await sortedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const description = post.data.description ?? excerpt(post.body);
+
+// Legacy blogdown posts are pre-rendered HTML and must be injected verbatim;
+// re-rendering them through the markdown pipeline can corrupt code blocks.
+const Content = post.data.legacyHtml ? null : (await render(post)).Content;
+---
+
+<BaseLayout title={post.data.title} description={description} ogType="article">
+  <article class="prose">
+    <header class="post-header">
+      <h1>{post.data.title}</h1>
+      <div class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.categories.map((c) => (
+          <a class="chip" href={`/categories/${slugifyCategory(c)}/`}>{c}</a>
+        ))}
+      </div>
+    </header>
+    {post.data.legacyHtml ? <Fragment set:html={post.body} /> : Content && <Content />}
+  </article>
+</BaseLayout>

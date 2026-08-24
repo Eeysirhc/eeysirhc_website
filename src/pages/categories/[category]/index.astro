@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { sortedPosts, slugifyCategory } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await sortedPosts();
+  const bySlug = new Map<string, { name: string; posts: typeof posts }>();
+  for (const post of posts) {
+    for (const name of post.data.categories) {
+      const slug = slugifyCategory(name);
+      if (!bySlug.has(slug)) bySlug.set(slug, { name, posts: [] });
+      bySlug.get(slug)!.posts.push(post);
+    }
+  }
+  return [...bySlug.entries()].map(([category, data]) => ({
+    params: { category },
+    props: data,
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={name}>
+  <header class="post-header">
+    <h1>{name}</h1>
+    <p class="meta">{posts.length} posts</p>
+  </header>
+  <PostList posts={posts} showCategories={false} />
+</BaseLayout>
