@@ -22,12 +22,14 @@ const years = [...byYear.keys()];
       </nav>
     </header>
     <div class="page-body">
-      {years.map((year) => (
-        <section class="year-item" id={String(year)}>
-          <h2>{year}</h2>
-          <PostList posts={byYear.get(year)!} showExcerpts={false} compact />
-        </section>
-      ))}
+      <div class="page-timeline">
+        {years.map((year) => (
+          <section class="year-item" id={String(year)}>
+            <h2>{year}</h2>
+            <PostList posts={byYear.get(year)!} showExcerpts={false} compact />
+          </section>
+        ))}
+      </div>
     </div>
   </article>
 </BaseLayout>

@@ -433,20 +433,22 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 /* scrollspy: current section highlighted so readers always know where they are */
 .page-anchors a.active { color: var(--accent); border-left-color: var(--accent); }
 
-/* shared timeline body — archive, testimonials, about all use the same
-   thin grey line with accent dots per section */
+/* shared timeline — archive, testimonials, about all use the same thin grey
+   line with accent dots per section. The line lives on .page-timeline (which
+   the sections are grouped into), so intro prose above it stays line-free
+   and the line always starts at the first dot. */
 [data-page="archive"] .page-body,
 [data-page="testimonials"] .page-body,
-[data-page="about"] .page-body { position: relative; padding-left: 2.4rem; }
+[data-page="about"] .page-body { padding-left: 2.4rem; }
 
 [data-page="archive"] .page-body { max-width: none; }
 
-[data-page="archive"] .page-body::before,
-[data-page="testimonials"] .page-body::before,
-[data-page="about"] .page-body::before {
+.page-timeline { position: relative; }
+
+.page-timeline::before {
   content: "";
   position: absolute;
-  left: 0.4rem;
+  left: -2rem;
   top: 0.6rem;
   bottom: 0.6rem;
   width: 2px;

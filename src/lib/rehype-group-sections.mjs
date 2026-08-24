@@ -27,7 +27,8 @@ export default function rehypeGroupSections() {
     const config = match && CONFIG[match[1]];
     if (!config) return;
 
-    const out = [];
+    const intro = [];
+    const sections = [];
     let current = null;
     for (const node of tree.children) {
       const isBr = node.type === 'element' && node.tagName === 'br';
@@ -38,13 +39,21 @@ export default function rehypeGroupSections() {
           properties: { className: [config.className], id: anchorId(node) },
           children: [node],
         };
-        out.push(current);
+        sections.push(current);
       } else if (current && !isBr) {
         current.children.push(node);
       } else if (!isBr) {
-        out.push(node);
+        intro.push(node);
       }
     }
-    tree.children = out;
+    // Intro content stays off the timeline; the line + dots wrapper starts
+    // at the first section so pages with and without intros look consistent.
+    const timeline = {
+      type: 'element',
+      tagName: 'div',
+      properties: { className: ['page-timeline'] },
+      children: sections,
+    };
+    tree.children = sections.length ? [...intro, timeline] : intro;
   };
 }
