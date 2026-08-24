@@ -50,8 +50,10 @@
   --accent-soft: rgba(143, 131, 255, 0.14);
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --code-bg: #0d1017;
-  --code-border: var(--border);
+  /* dark mode: elevated blue-shifted panel — visibly lighter than the page
+     so blocks read as raised terminals, not holes */
+  --code-bg: #202a41;
+  --code-border: #3c4763;
 }
 
 * { box-sizing: border-box; }
