@@ -402,8 +402,9 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 .page-body h2[id], .page-body h3[id] { scroll-margin-top: 6.5rem; }
 .quote-item h3, .year-item h2, .company-item h2 { margin-top: 0; }
 
-/* about_v2: role subtitle under each company heading */
-.company-item h2 + p { margin-top: 0; color: var(--text-muted); }
+/* subtitle line under chip headers: job roles (about), person titles (testimonials) */
+.company-item h2 + p,
+.quote-item h3 + p { margin-top: 0; color: var(--text-muted); }
 
 /* testimonials: quotes ride the shared timeline — no chunky accent border */
 .quote-item blockquote { border-left: none; padding-left: 0; margin: 0.5rem 0 0; }
@@ -472,7 +473,8 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 }
 
 .year-item h2,
-.company-item h2 {
+.company-item h2,
+.quote-item h3 {
   display: inline-block;
   background: var(--accent-soft);
   color: var(--accent);
