@@ -12,11 +12,11 @@ for (const post of posts) {
 const categories = [...counts.entries()].sort((a, b) => b[1] - a[1]);
 ---
 
-<BaseLayout title="categories">
+<BaseLayout title="categories" wide>
   <header class="post-header">
     <h1>categories</h1>
   </header>
-  <ul class="post-list">
+  <ul class="post-list cols-3">
     {categories.map(([name, count]) => (
       <li>
         <a class="title" href={`/categories/${slugifyCategory(name)}/`}>{name}</a>

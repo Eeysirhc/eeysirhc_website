@@ -411,9 +411,14 @@ pre code { background: none; border: none; padding: 0; font-size: inherit; }
 .quote-item blockquote {
   border-left: none;
   padding-left: 0;
-  margin: 0.5rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--text);
 }
+
+/* the quote's inner paragraph brings its own margins — collapse them so the
+   title-to-quote gap matches the about page's subtitle-to-bullets rhythm */
+.quote-item blockquote p { margin: 0; }
+.quote-item blockquote p + p { margin-top: 0.75rem; }
 
 /* jump-to-section rail under the page title (testimonial names, years) */
 .page-anchors {
