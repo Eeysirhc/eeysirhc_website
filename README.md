@@ -1,6 +1,9 @@
 # eeysirhc_website
 URL: [https://www.christopheryee.org](https://www.christopheryee.org)
 
+## 2026-08-24
+- complete website redesign
+
 ## 2024-09-17
 - merge to new laptop
 
@@ -15,5 +18,7 @@ URL: [https://www.christopheryee.org](https://www.christopheryee.org)
 
 ## 2021-02-04
 - begin website redesign
+
+
 
 
