@@ -304,11 +304,9 @@ blockquote {
 
 .hero .tagline { font-size: 1.2rem; font-weight: 800; margin: 0; }
 
-.placeholder-note {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.hero-blurb {
   color: var(--text-muted);
-  opacity: 0.75;
+  font-size: 1rem;
   margin: 0;
 }
 

@@ -1,10 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-// Description carried over verbatim from the Hugo config (1:1 migration).
 export const SITE = {
   title: 'Christopher Yee',
   description:
-    'Christopher Yee is part of the SEO Intelligence division at Uber. He is a data-driven human all about the #rstats life. Former Director of Optimization @ FT Optimize, SEO @ Square, American Eagle Outfitters, HP Inc., Macys, and CafePress.',
+    'Marketing · Product · Data. Christopher Yee has been treating marketing as an engineering discipline since 2010 — writing on SEO, generative search optimization, data science, and agentic systems.',
   url: 'https://www.christopheryee.org',
 };
 

@@ -60,7 +60,7 @@ I am always open to hearing about new opportunities so please get in touch, I wo
 
 * Joined SEOgadget (now Builtvisible) as Organic Search Strategist for the US office (2013)
 
-## Macys.com
+## Macys
 
 *Assistant Marketing Manager, SEO*
 
