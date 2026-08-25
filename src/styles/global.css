@@ -312,7 +312,8 @@ blockquote {
 .hero-blurb {
   color: var(--text-muted);
   font-size: 1rem;
-  margin: 0;
+  /* pull tight against the tagline — they read as one two-line statement */
+  margin: -0.45rem 0 0;
 }
 
 .social-row { display: flex; gap: 1rem; align-items: center; margin-top: 0.25rem; }
