@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export const SITE = {
   title: 'Christopher Yee',
   description:
-    'Marketing · Product · Data. Christopher Yee has been treating marketing as an engineering discipline since 2010 — writing on SEO, generative search optimization, data science, and agentic systems.',
+    'Marketing · Product · Data — treated as an engineering discipline since 2010. Christopher Yee writes on SEO, generative search optimization, data science, and agentic systems.',
   url: 'https://www.christopheryee.org',
 };
 
