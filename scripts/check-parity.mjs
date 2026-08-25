@@ -6,7 +6,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const OLD_SITEMAP = join(import.meta.dirname, '../../eeysirhc_website/public/sitemap.xml');
+const OLD_SITEMAP = join(import.meta.dirname, '../../eeysirhc_website_v1/public/sitemap.xml');
 const DIST = join(import.meta.dirname, '../dist');
 // /tags/ and /blog/ 301 to /archive/ via public/_redirects (as the old
 // redirects file always specified — Hugo just shadowed those rules).

@@ -13,7 +13,7 @@ import { readdirSync, readFileSync, writeFileSync, statSync, cpSync, mkdirSync, 
 import { join, basename } from 'node:path';
 import YAML from 'yaml';
 
-const SRC = join(import.meta.dirname, '../../eeysirhc_website/content/blog');
+const SRC = join(import.meta.dirname, '../../eeysirhc_website_v1/content/blog');
 const OUT = join(import.meta.dirname, '../src/content/blog');
 const PUB = join(import.meta.dirname, '../public/blog');
 
