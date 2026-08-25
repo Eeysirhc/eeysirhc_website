@@ -72,10 +72,3 @@ light mode accent `#2563eb`, dark mode accent `#8f83ff`, masonry post grids
 with sentence-based blurbs, timeline pages (about/testimonials/archive) with
 dot + chip + grey line, contents rails with scrollspy on posts.
 Hero: `marketing = engineering(product, data, story)` / "Testing in production since 2010."
-
-## Working with Claude
-
-Open Claude Code from `~/Development/claude_macbookair` — persistent memory of
-this project lives with that folder. Describe what you want (a post idea, a
-visualization, a design tweak); Claude drafts/builds, pushes to `astro` for
-preview, and ships to `main` on approval.
